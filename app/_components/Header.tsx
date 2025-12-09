@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
@@ -12,6 +14,7 @@ import {
   NavigationMenuViewport,
 } from "@/components/ui/navigation-menu"
 import Link from 'next/link'
+import { UserButton, useUser } from '@clerk/nextjs'
 
 const courses = [
 {
@@ -71,6 +74,7 @@ path: '/course/9/detail'
 ];
 
 function Header() {
+  const {user}=useUser();
   return (
     <div className='p-4 max-w-7xl flex justify-between items-center w-full'>
         <div className="flex items-center gap-2">
@@ -111,7 +115,16 @@ function Header() {
   </NavigationMenuList>
 </NavigationMenu>
         {/*Signup Button */}
-        <Button className="font-game text-2xl" variant={'pixel'}>Sign Up</Button>
+  {!user ?      
+  <Link href={'/sign-in'}>
+  <Button className="font-game text-2xl" variant={'pixel'}>Sign Up</Button>
+  </Link>
+  : <div className='flex gap-4 items-center'>
+    <Button className="font-game text-2xl" variant={'pixel'}>Dashboard</Button>
+    <UserButton />
+    </div>
+  }
+
     </div>
   )
 }
