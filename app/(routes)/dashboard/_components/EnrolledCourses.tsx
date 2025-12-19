@@ -2,6 +2,7 @@
 import React, {useState} from 'react'
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 function EnrolledCourses() {
     const [enrolledCourses, setEnrolledCourses] = useState([]);
@@ -13,7 +14,8 @@ function EnrolledCourses() {
             <Image src="/books.png" alt="book" width={100} height={100} />
 
             <h2 className='text-2xl font-game'>You don't have any enrolled courses yet.</h2>
-            <Button variant={'pixel'} size={'lg'}>Browse All Courses</Button>
+            <Link href={'/courses'}>
+            <Button variant={'pixel'} size={'lg'}>Browse All Courses</Button></Link>
         </div>
         : <div>
             List 
