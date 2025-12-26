@@ -3,8 +3,9 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Image from 'next/image';
 import { ChartNoAxesColumnIncreasing, ChartNoAxesColumnIncreasingIcon } from 'lucide-react';
+import Link from 'next/link';
 
-type Course={
+export type Course={
     id: number;
     courseId: number;
     title: string;
@@ -12,7 +13,25 @@ type Course={
     level: string;
     bannerImage: string;
     tag: string;
+    chapters?:Chapter[]
 }
+
+type Chapter={
+    chapterId:number,
+    courseId:number,
+    desc:string,
+    name:string,
+    id:number,
+    exercises:exercise[]
+}
+
+type exercise={
+    name:string,
+    slug:string,
+    xp:number,
+    difficulty:string
+}
+
 function CourseList() {
     
     const[CourseList, setCourseList] = useState<Course[]>([]);
@@ -30,7 +49,8 @@ function CourseList() {
   return (
     <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 mt-3'>
         {CourseList?.map((course,index)=>(
-            <div key={index} className='border-4 rounded-xl hover:bg-zinc-900 cursor-pointer'>
+            <Link href={'/courses/' + course?.courseId} key={index}>
+            <div className='border-4 rounded-xl hover:bg-zinc-900 cursor-pointer'>
                 <Image src={(course?.bannerImage).trimEnd()} width={400} height={400}
                 alt={course?.title}
                 className='w-full h-[200px] object-cover rounded-t-lg'
@@ -44,6 +64,7 @@ function CourseList() {
                     </h2>
                 </div>
             </div> 
+            </Link>
         ))}    
     </div>
   )
