@@ -1,4 +1,4 @@
-import { integer, pgTable, varchar, json } from "drizzle-orm/pg-core";
+import { integer, pgTable, varchar, json, timestamp } from "drizzle-orm/pg-core";
 
 export const usersTable = pgTable("users", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -26,3 +26,11 @@ export const CourseChaptersTable = pgTable("courseChapters", {
   desc: varchar(),
   exercises: json(),
 });
+
+export const EnrolledCourseTable=pgTable('enrollCourse',{
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  courseId:integer(),
+  userId:varchar(),
+  enrolledDate:timestamp().defaultNow(),
+  xpEarned:integer()
+})
