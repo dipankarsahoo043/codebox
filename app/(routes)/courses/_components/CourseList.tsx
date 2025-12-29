@@ -16,6 +16,13 @@ export type Course={
     chapters?:Chapter[],
     userEnrolled?:boolean,
     courseEnrolledInfo?:CourseEnrolledInfo
+    completedExcercises?:CompletedExcercises[]
+}
+
+type CompletedExcercises={
+    chapterId:number,
+    courseId:number,
+    exerciseId:number,
 }
 
 type CourseEnrolledInfo={
