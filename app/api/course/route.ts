@@ -1,5 +1,5 @@
 import {db} from '@/config/db';
-import {CourseChaptersTable, CourseTable, EnrolledCourseTable} from '@/config/schema';
+import {CompletedExerciseTable, CourseChaptersTable, CourseTable, EnrolledCourseTable} from '@/config/schema';
 import { asc, desc, eq } from 'drizzle-orm';
 import {NextResponse, NextRequest} from 'next/server';
 import {and} from 'drizzle-orm';
@@ -25,12 +25,19 @@ export async function GET(req: NextRequest) {
         .where(and(eq(EnrolledCourseTable?.courseId,courseId),eq(EnrolledCourseTable.userId,user?.primaryEmailAddress?.emailAddress)));
 
         const isEnrolledCourse=enrolledCourse?.length>0?true:false;
+
+        const completedExcercises=await db.select().from(CompletedExerciseTable)
+        //@ts-ignore
+        .where(and(eq(CompletedExerciseTable.courseId,courseId),eq(CompletedExerciseTable.userId,user?.primaryEmailAddress?.emailAddress)))
+        .orderBy(desc(CompletedExerciseTable?.courseId),desc(CompletedExerciseTable?.exerciseId));
+        
         return NextResponse.json(
             {
                 ...result[0],
                 chapters:chapterResult,
                 userEnrolled:isEnrolledCourse,
-                courseEnrolledInfo:enrolledCourse[0]
+                courseEnrolledInfo:enrolledCourse[0],
+                completedExcercises:completedExcercises
             }
         );
     }
