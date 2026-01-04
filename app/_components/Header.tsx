@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/navigation-menu"
 import Link from 'next/link'
 import { UserButton, useUser } from '@clerk/nextjs'
+import { usePathname } from 'next/navigation';
+import { useParams } from 'next/navigation';
 
 const courses = [
 {
@@ -75,6 +77,8 @@ path: '/course/9/detail'
 
 function Header() {
   const {user}=useUser();
+  const path=usePathname();
+  const {exerciseslug}=useParams();
   return (
     <div className='p-4 max-w-7xl flex justify-between items-center w-full'>
         <div className="flex items-center gap-2">
@@ -82,7 +86,7 @@ function Header() {
         <h2 className='font-bold text-3xl font-game'>CodeBox</h2>
         </div>
         {/* Navbar */}
-          <NavigationMenu>
+      {!exerciseslug  ? <NavigationMenu>
   <NavigationMenuList className='gap-8'>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
@@ -113,7 +117,9 @@ function Header() {
         </NavigationMenuLink>
         </NavigationMenuItem>
   </NavigationMenuList>
-</NavigationMenu>
+</NavigationMenu>:
+<h2 className='text-2xl font-game'>{exerciseslug?.toString()?.replaceAll("-"," ").toLocaleUpperCase()}</h2>
+}
         {/*Signup Button */}
   {!user ?      
   <Link href={'/sign-in'}>
