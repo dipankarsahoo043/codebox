@@ -41,7 +41,7 @@ function CourseDetail() {
             courseDetail={CourseDetail} />
           </div>
           <div>
-            <CourseStatus courseDetail={CourseDetail}/>
+            <CourseStatus loading={loading} courseDetail={CourseDetail}/>
             <UpgradeToPro />
             <CommunityHelpSection />
           </div>

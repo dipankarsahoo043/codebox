@@ -49,6 +49,7 @@ return currentExerciseNumber === lastCompletedNumber + 2;
    const completeChapter= completedChapters?.find(item=>(item.chapterId==chapterId && item.exerciseId==exerciseId))
    return completeChapter?true:false;
 }
+
   return (
     <div>
       {courseDetail?.chapters?.length==0 || loading ?
@@ -77,13 +78,14 @@ return currentExerciseNumber === lastCompletedNumber + 2;
             </div>
 
            
-           {EnableExercise(index, indexExc, chapter?.exercises?.length) ? 
-           <Link href={'/courses/' + courseDetail?.courseId + '/'+ chapter?.chapterId + '/' + exc?.slug}>
-           <Button variant={'pixel'}>{exc?.xp} xp</Button> 
-            </Link>
-           :
-           isExerciseCompleted(chapter?.chapterId, indexExc+1) ? <Button variant={'pixel'} className='bg-green-600'>Completed</Button>
-           :<Tooltip>
+           {
+          
+           isExerciseCompleted(chapter?.chapterId,Number(indexExc)+1) ? <Button variant={'pixel'} className='bg-green-600'>Completed</Button>:
+           courseDetail?.userEnrolled ?
+           <Link href={'/courses/'+courseDetail?.courseId+'/'+chapter?.chapterId+'/'+exc?.slug}>
+            <Button variant={'pixel'}>{exc?.xp} xp</Button>
+           </Link>:
+           <Tooltip>
           <TooltipTrigger asChild>
              <Button variant={'pixelDisabled'}>???</Button>
           </TooltipTrigger>
