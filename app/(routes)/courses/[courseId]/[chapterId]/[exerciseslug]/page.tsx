@@ -26,6 +26,7 @@ export type CourseExercise = {
   courseId: number,
   desc: string,
   name: string,
+  editorType:string,
   exercises: exercise[],
   exerciseData: ExerciseData,
   completedExercise: CompletedExcercises[]
@@ -66,6 +67,7 @@ function Playground() {
       chapterId: chapterId,
       exerciseId: exerciseslug,
   })
+  console.log(result.data);
   setCourseExerciseData(result.data);
   setLoading(false);
   }
