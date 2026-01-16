@@ -1,6 +1,6 @@
 import { NextRequest,NextResponse } from "next/server";
 import { db } from "@/config/db";
-import { CompletedExerciseTable, CourseChaptersTable, ExerciseTable, } from "@/config/schema";
+import { CompletedExerciseTable, CourseChaptersTable, CourseTable, ExerciseTable, } from "@/config/schema";
 import { and,eq } from "drizzle-orm";
 
 export async function POST(req: NextRequest){
@@ -14,6 +14,6 @@ export async function POST(req: NextRequest){
     return NextResponse.json({
         ...courseResult[0],
         exerciseData:exerciseResult[0],
-        completedExercise:completedExercise
+        completedExercise:completedExercise,
     })
 }

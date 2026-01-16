@@ -43,7 +43,7 @@ function CodeEditor({ courseExerciseData, loading }: Props) {
   
   const {exerciseslug}=useParams();
   const exerciseIndex=courseExerciseData?.exercises?.findIndex(item=>item.slug==exerciseslug);
-
+  
   const IsCompleted=courseExerciseData?.completedExercise?.find(item=>item?.exerciseId== Number (exerciseIndex)+1);
   const onCompleteExercise=async()=>{
      
@@ -63,7 +63,8 @@ function CodeEditor({ courseExerciseData, loading }: Props) {
 
   return (
     <div className="h-full">
-      <SandpackProvider template="static"
+      <SandpackProvider 
+      template="static"
       
       style={{
         height:'100vh'

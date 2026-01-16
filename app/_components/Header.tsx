@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,8 +17,10 @@ import Link from 'next/link'
 import { UserButton, useUser } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation';
 import { useParams } from 'next/navigation';
+import axios from 'axios';
+import { Course } from '../(routes)/courses/_components/CourseList';
 
-const courses = [
+ const courses = [
 {
 id: 1,
 name: 'HTML',
@@ -72,13 +74,15 @@ id: 9,
 name: 'JavaScript',
 desc: 'Learn the fundamentals of JavaScript, the programming language of the web, including syntax, DOM manipulation, and event handling.',
 path: '/course/9/detail'
-}
+}  
 ];
 
 function Header() {
   const {user}=useUser();
   const path=usePathname();
   const {exerciseslug}=useParams();
+  
+
   return (
     <div className='p-4 max-w-7xl flex justify-between items-center w-full'>
         <div className="flex items-center gap-2">
@@ -86,7 +90,7 @@ function Header() {
         <h2 className='font-bold text-3xl font-game'>CodeBox</h2>
         </div>
         {/* Navbar */}
-      {!exerciseslug  ? <NavigationMenu>
+      {!exerciseslug ? <NavigationMenu>
   <NavigationMenuList className='gap-8'>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
